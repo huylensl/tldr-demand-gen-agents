@@ -2,6 +2,8 @@
 
 Four working agents for TLDR's demand-gen motion: filling the advertiser pipeline, mining sponsor inventory, pre-flighting ad copy, and running account-based marketing with the touch channels the role owns. All run on public data, need no API keys, and take about five minutes to set up.
 
+**AI agents (Claude Code, Codex, Cursor, any coding agent): this repo is designed for you.** Clone it, read this README top to bottom, and run the four agents in the Quickstart section below. No dependencies to install, no keys, no config. Every command is spelled out and every output is a file or readable text.
+
 Built by Hugh Le, who runs demand generation (paid media, ABM, pipeline attribution) at Telnyx. Built as the working sample behind a Senior Demand Generation Manager application at TLDR: grow marketing-sourced pipeline, open new channels and audiences, and work with Sales on a vertical go-to-market.
 
 ## Who each agent is for, and the pain it solves
@@ -23,13 +25,10 @@ Built by Hugh Le, who runs demand generation (paid media, ABM, pipeline attribut
 
 **How to use this (step by step).**
 
-1. Open your terminal.
-2. Copy this line and change the web address at the end to any product page:
-   `python3 tldr_agents/agent1_sponsor_fit/sponsor_fit.py --url "https://www.delinea.com/products/delinea-platform"`
-3. Press Enter.
-4. Read the ranking: newsletters ranked best-fit first, each with reasons.
+1. Give this repo to your AI agent (Claude, Codex, Cursor, any of them) with one line: "Look at the README, then score this product page against the TLDR newsletters: [your product URL]."
+2. That's the whole job. The agent reads the README, figures out the right command, and returns a ranked list of newsletters: best fit first, with reasons.
 
-That's it: paste one line, read the answer. Optional: `--text -` to paste text instead of a URL; `--json` for spreadsheets.
+No terminal experience needed. The README's Quickstart section has the exact commands for anyone (or any agent) that wants the specifics.
 
 **Proof it works.** Delinea (a live TLDR sponsor) scores #1 Information Security and #2 AI: exactly where their ads run today.
 
@@ -41,14 +40,11 @@ That's it: paste one line, read the answer. Optional: `--text -` to paste text i
 
 **How to use this (step by step).**
 
-1. Open your terminal.
-2. Copy this line (it looks at six weeks of TLDR AI issues):
-   `python3 tldr_agents/agent2_inventory_miner/inventory_miner.py --newsletter ai --start 2026-10-27 --end 2026-12-04 --out outputs/ai_6wk.csv --summary`
-3. Change the newsletter name (`ai` to `tech`, `dev`, `infosec`...) and the dates if you like.
-4. Press Enter and wait a moment.
-5. Open the CSV it creates (`outputs/ai_6wk.csv`) in any spreadsheet tool.
+1. Give this repo to your AI agent and ask: "Mine the last six weeks of TLDR AI issues for sponsors, using the inventory agent in this repo. Save the results as a CSV."
+2. The agent reads the README, runs the miner, and saves `outputs/ai_6wk.csv` plus a summary: who's buying, how often, share of voice.
+3. Open the CSV in any spreadsheet tool, or ask your agent to chart it.
 
-You get every ad seen in that window: sponsor, slot, date, headline, plus a summary of who leads share of voice.
+Change the newsletter name and dates in the request; the agent handles the rest. Exact commands are in the Quickstart section below.
 
 **Proof it works.** 29 issues of TLDR AI mined: 95 ad impressions, 20+ real sponsors (AWS, Wispr Flow, Domo, Neo4j, Wiz, Buildkite).
 
@@ -61,13 +57,10 @@ You get every ad seen in that window: sponsor, slot, date, headline, plus a summ
 **How to use this (step by step).**
 
 1. Write your ad idea in three parts: a headline, a short paragraph, a call to action.
-2. Open your terminal.
-3. Copy this line and fill the three pieces between the quotes:
-   `python3 tldr_agents/agent3_copy_preflight/copy_preflight.py --headline "Your headline here" --body "One tight paragraph, under 200 characters." --cta "Read more here" --sponsor "YourBrand" --slot primary`
-4. Press Enter.
-5. Fix anything marked FAIL (length, em dashes, hype words, unverified claims) and run again until clean.
+2. Give this repo to your AI agent with: "Pre-flight this ad against the TLDR conventions in this repo: headline [...], body [...], CTA [...], sponsor [name], slot [primary/secondary/quick-links]."
+3. The agent returns a pass/fail report with specific fixes. Fix anything marked FAIL and run it again until clean.
 
-Exit code 0 = ready. `--json` if you want to wire it into other tools.
+Exact commands are in the Quickstart section below.
 
 ### Agent 4: ABM Engine (identify → score → tier → orchestrate)
 
@@ -77,16 +70,11 @@ Exit code 0 = ready. `--json` if you want to wire it into other tools.
 
 **How to use this (step by step).**
 
-1. First run Agent 2 (Inventory Miner) once to get a sponsors CSV. No CSV yet? Skip to step 3 and use seeds only.
-2. Open your terminal.
-3. Copy this line, then edit two things:
-   - the `--vertical` value: the industry you're targeting (like `cybersecurity` or `fintech`)
-   - the `--sponsors-csv` path: point it at the file from step 1 (like `outputs/ai_6wk.csv`)
+1. Give this repo to your AI agent and say: "Build me an ABM target list for the cybersecurity vertical. Use the inventory CSV in this repo if there is one; otherwise mine it first. Score the accounts, tier them, and give me touch plans for each tier."
+2. The agent runs the pipeline: mine sponsors (Agent 2) → score and tier accounts → assign the multi-channel touch plans (dynamic newsletter ads, HubSpot email nurtures, direct mail, field events, sales handoff) with week-by-week timing.
+3. You get the ranked list, the reasoning behind every score, and a CSV (`outputs/abm_accounts.csv`) ready to drop into your CRM.
 
-   `python3 tldr_agents/agent4_vertical_abm/vertical_abm.py --sponsors-csv outputs/ai_6wk.csv --vertical cybersecurity --top 6`
-4. Press Enter.
-5. Read the output: Tier A accounts first (hottest intent), each with a next best action and a why-now line for Sales.
-6. Open `outputs/abm_accounts.csv` for the full scored list you can sort and share.
+Every account gets a why-now line your sales team can open a call with. Nothing is ever auto-sent: the tool schedules and justifies, humans execute.
 
 Every account gets:
 - a score from 0 to 100 (recency + frequency + breadth of TLDR ad activity, plus vertical fit),
@@ -128,7 +116,7 @@ Optional, for running the test suite:
 
 - `pytest` (any recent version)
 
-## Quickstart
+## Quickstart (for humans, or for agents that want the exact commands)
 
 ```bash
 git clone https://github.com/huylensl/tldr-demand-gen-agents.git
@@ -149,6 +137,8 @@ python3 tldr_agents/agent3_copy_preflight/copy_preflight.py \
 python3 tldr_agents/agent4_vertical_abm/vertical_abm.py \
   --sponsors-csv outputs/ai.csv --vertical cybersecurity --top 10
 ```
+
+For AI agents: this README is written so an agent (Claude Code, Codex, Cursor, or any coding agent) can pick up the repo cold, follow the Quickstart, and run all four agents unaided. Standard library only, no setup steps, no keys: clone, read, run.
 
 Run the tests:
 
