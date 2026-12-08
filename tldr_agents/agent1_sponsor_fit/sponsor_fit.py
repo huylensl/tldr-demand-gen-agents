@@ -43,6 +43,18 @@ class Newsletter:
 
 NEWSLETTERS: list[Newsletter] = [
     Newsletter(
+        name="TLDR Tech",
+        slug="tech",
+        tagline="The most interesting stories in tech, startups, and programming",
+        audience="Broad tech audience: founders, engineers, operators, investors",
+        keywords={
+            "tech-core": ["startup", "tech industry", "funding", "big tech", "acquisition",
+                          "IPO", "chip", "semiconductor", "hardware", "consumer app",
+                          "valuation", "venture", "science", "space"],
+        },
+        strong_keywords=["startup", "big tech", "funding"],
+    ),
+    Newsletter(
         name="TLDR AI",
         slug="ai",
         tagline="Launches, innovations, and research for AI, machine learning, and data science professionals",
@@ -84,18 +96,6 @@ NEWSLETTERS: list[Newsletter] = [
             "sec-buyers": ["CISO", "security posture", "risk", "audit", "governance"],
         },
         strong_keywords=["security", "zero trust", "SOC 2", "vulnerability", "CISO", "compliance"],
-    ),
-    Newsletter(
-        name="TLDR Tech",
-        slug="tech",
-        tagline="The most interesting stories in tech, startups, and programming",
-        audience="Broad tech audience: founders, engineers, operators, investors",
-        keywords={
-            "tech-core": ["startup", "tech industry", "funding", "big tech", "acquisition",
-                          "IPO", "chip", "semiconductor", "hardware", "consumer app",
-                          "valuation", "venture"],
-        },
-        strong_keywords=["startup", "big tech", "funding"],
     ),
     Newsletter(
         name="TLDR Product Management",

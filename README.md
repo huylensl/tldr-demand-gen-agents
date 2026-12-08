@@ -4,13 +4,18 @@ Four working agents for TLDR's demand-gen motion: filling the advertiser pipelin
 
 **AI agents (Claude Code, Codex, Cursor, any coding agent): this repo is designed for you.** Clone it, read this README top to bottom, and run the four agents in the Quickstart section below. No dependencies to install, no keys, no config. Every command is spelled out and every output is a file or readable text.
 
-Built by Hugh Le, who runs demand generation (paid media, ABM, pipeline attribution) at Telnyx. Built as the working sample behind a Senior Demand Generation Manager application at TLDR: grow marketing-sourced pipeline, open new channels and audiences, and work with Sales on a vertical go-to-market.
+Built by Hugh Le, who runs demand generation (paid media, ABM, pipeline attribution) at Telnyx. Built as the working sample behind a Senior Demand Generation Manager application at TLDR: grow marketing-sourced pipeline, open new channels and audiences, and work with Sales on a vertical go-to-market. Four agents, one pipeline motion:
+
+1. **Sponsor-Fit Matcher** - which newsletter fits a product (before any spend)
+2. **Inventory & Cadence Miner** - who else is buying, how often, how crowded
+3. **Ad Copy Pre-Flight** - does the draft meet TLDR's house style and slot limits
+4. **ABM Engine** - identify, score, and tier accounts, then orchestrate multi-channel touches (dynamic ads, email nurtures, direct mail, field events, sales handoff)
 
 ## Who each agent is for, and the pain it solves
 
 | # | Agent | Built for | The pain it solves |
 |---|---|---|---|
-| 1 | Sponsor-Fit Matcher | TLDR demand-gen team + advertiser prospects | Advertisers can't tell which of 14 newsletters reaches their buyer; every wrong guess is a lost first campaign and a churned sponsor. |
+| 1 | Sponsor-Fit Matcher | TLDR demand-gen team + advertiser prospects | Advertisers can't tell which of TLDR's newsletters reaches their buyer; every wrong guess is a lost first campaign and a churned sponsor. |
 | 2 | Inventory & Cadence Miner | TLDR demand-gen team (and Sales) | Nobody can answer "who advertises in this newsletter, how often, how crowded?" without hours of clicking through archives. |
 | 3 | Ad Copy Pre-Flight | Advertiser prospects + TLDR marketing | Drafts arrive too long, too hyped, and out of house style, which depresses results for the sponsor and TLDR's renewals. |
 | 4 | ABM Engine (identify → score → tier → orchestrate) | TLDR demand-gen + Sales | Marketing-sourced pipeline starts with knowing which accounts to touch, through which channel, this week. Today that research is manual and locked in spreadsheets. |
