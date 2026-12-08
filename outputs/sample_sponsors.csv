@@ -1,0 +1,14 @@
+date,weekday,newsletter,template,sponsor,slot,headline,url
+2026-12-04,Fri,tech,legacy,AWS,unspecified,AWS re:Invent hands-on labs live and free,https://aws.amazon.com/?trk=example
+2026-12-03,Thu,tech,legacy,AWS,unspecified,How Delta and Cox Automotive put AI to work,https://aws.amazon.com/?trk=example
+2026-12-02,Wed,ai,legacy,AWS,primary,From code to live app in under a minute,https://aws.amazon.com/?trk=example
+2026-12-03,Thu,ai,legacy,Wiz,primary,Four Pillars for AI Threat Readiness,https://www.wiz.io
+2026-11-25,Tue,ai,legacy,Buildkite,secondary,Fix flaky tests before they ship,https://buildkite.com
+2026-11-26,Wed,ai,legacy,Domo,secondary,Governed data sets for the AI era,https://www.domo.com
+2026-11-24,Mon,ai,legacy,Wisprflow,secondary,Dont type it Wispr it,https://wisprflow.ai
+2026-11-20,Thu,tech,legacy,Melio,primary,Get paid faster with Melio,https://melio.com
+2026-11-18,Tue,fintech,legacy,Stripe,primary,Payments infrastructure for the internet,https://stripe.com
+2026-11-19,Wed,infosec,legacy,Snyk,primary,Find and fix vulnerabilities in your code,https://snyk.io
+2026-11-17,Mon,infosec,legacy,Delinea,primary,Where AI Policy Meets Runtime,https://delinea.com
+2026-11-13,Thu,ai,legacy,Fireworks,secondary,Inside Fireworks Forge,https://fireworks.ai
+2026-11-09,Mon,ai,legacy,Neo4j,secondary,Graph intelligence for agents,https://neo4j.com

@@ -6,9 +6,10 @@ __pycache__/
 .venv/
 venv/
 
-# Local runtime artifacts
+# Local runtime artifacts (except the committed sample)
+outputs/*
+!outputs/sample_sponsors.csv
 cache/
-outputs/
 
 # OS / editor
 .DS_Store

@@ -1,10 +1,10 @@
 # TLDR Demand Gen Agents
 
-Four working agents for TLDR's demand-gen motion: filling the advertiser pipeline, mining sponsor inventory, pre-flighting ad copy, and running account-based marketing with the touch channels the role owns. All run on public data, need no API keys, and take about five minutes to set up.
+Four working agents for TLDR's demand-gen motion: filling the advertiser pipeline, mining sponsor inventory, pre-flighting ad copy, and running account-based marketing across dynamic newsletter ads, email nurtures, direct mail, field events, and sales handoffs. All run on public data, need no API keys, and no setup.
 
 **AI agents (Claude Code, Codex, Cursor, any coding agent): this repo is designed for you.** Clone it, read this README top to bottom, and run the four agents in the Quickstart section below. No dependencies to install, no keys, no config. Every command is spelled out and every output is a file or readable text.
 
-Built by Hugh Le, who runs demand generation (paid media, ABM, pipeline attribution) at Telnyx. Built as the working sample behind a Senior Demand Generation Manager application at TLDR: grow marketing-sourced pipeline, open new channels and audiences, and work with Sales on a vertical go-to-market. Four agents, one pipeline motion:
+Built by Hugh Le, who runs demand generation (paid media, ABM, pipeline attribution) for a B2B infrastructure company. Built as a working sample of the demand-gen motion: grow marketing-sourced pipeline, open new channels and audiences, and work with Sales on a vertical go-to-market. Four agents, one pipeline motion:
 
 1. **Sponsor-Fit Matcher** - which newsletter fits a product (before any spend)
 2. **Inventory & Cadence Miner** - who else is buying, how often, how crowded
@@ -57,7 +57,7 @@ Change the newsletter name and dates in the request; the agent handles the rest.
 
 **Pain point.** Ads sit at the top of the funnel, and funnel conversion is the metric. TLDR's own guide (public) names what top-performing ads do: specific numbers, no questions, tight CTAs, sentence case, correct slot lengths. Drafts that miss these conventions underperform for the sponsor and TLDR's renewals.
 
-**Why build this.** Encoding TLDR's published playbook into a one-second check means every draft (internal or from a sponsor) meets the bar before it goes out. Same spend, higher click-through: the highest-leverage lever in paid. The checks were read from TLDR's own pages: Primary 100 words/3 CTAs, Secondary 50/2, Quick Links 30/1.
+**Why build this.** Encoding TLDR's published playbook into a one-second check means every draft (internal or from a sponsor) meets the bar before it goes out. Same spend, higher click-through: the highest-leverage lever in paid. The checks were read from TLDR's own pages, and the code enforces exactly what TLDR publishes: Primary 100 words / 3 CTAs, Secondary 50 words / 2 CTAs, Quick Links 30 words / 1 CTA, plus house-style checks (no em dashes, sentence case, no hype words, claims need baselines).
 
 **How to use this (step by step).**
 
@@ -71,21 +71,21 @@ Exact commands are in the Quickstart section below.
 
 **Pain point.** Marketing-sourced pipeline starts with knowing which accounts to touch, in which vertical, through which channel, and in what order. TLDR is moving to vertical go-to-market: today that motion lives in decks and Slack threads, and the account research behind it is manual. The pipeline goal needs a system, not another doc.
 
-**Why build this.** An account list without a score is a spreadsheet; a score without a touch plan is a theory. This agent does the full loop: it identifies accounts from TLDR's public sponsor history (companies already spending on newsletter ads: in-market, budget-alive), scores them on intent + fit, tiers them A/B/C, and assigns each tier a multi-channel touch plan across the channels the role owns: dynamic newsletter ads, HubSpot email nurtures, direct mail, field events, and the Sales handoff. It's the ABM motion as a runnable artifact.
+**Why build this.** An account list without a score is a spreadsheet; a score without a touch plan is a theory. This agent does the full loop: it identifies accounts from TLDR's public sponsor history (companies already spending on newsletter ads: in-market, budget-alive), scores them on intent + fit, tiers them A/B/C, and assigns each tier a multi-channel touch plan: dynamic newsletter ads, HubSpot email nurtures, direct mail, field events, and the Sales handoff. It's the ABM motion as a runnable artifact.
 
 **How to use this (step by step).**
 
-1. Give this repo to your AI agent and say: "Build me an ABM target list for the cybersecurity vertical. Use the inventory CSV in this repo if there is one; otherwise mine it first. Score the accounts, tier them, and give me touch plans for each tier."
+1. Give this repo to your AI agent and say: "Build me an ABM target list for the cybersecurity vertical. Use the sample inventory CSV in outputs/ if there is one; otherwise mine it first. Score the accounts, tier them, and give me touch plans for each tier."
 2. The agent runs the pipeline: mine sponsors (Agent 2) → score and tier accounts → assign the multi-channel touch plans (dynamic newsletter ads, HubSpot email nurtures, direct mail, field events, sales handoff) with week-by-week timing.
 3. You get the ranked list, the reasoning behind every score, and a CSV (`outputs/abm_accounts.csv`) ready to drop into your CRM.
 
-Every account gets a why-now line your sales team can open a call with. Nothing is ever auto-sent: the tool schedules and justifies, humans execute.
-
-Every account gets:
+Every account gets a why-now line your sales team can open a call with, plus:
 - a score from 0 to 100 (recency + frequency + breadth of TLDR ad activity, plus vertical fit),
 - a tier (A / B / C),
 - a touch plan by channel: dynamic newsletter ads, email nurtures, direct mail, field events, sales handoff,
 - timing: which week each touch runs.
+
+Nothing is ever auto-sent: the tool schedules and justifies, humans execute.
 
 **Touch plans per tier (assigned to humans, not auto-sent):**
 
@@ -97,7 +97,7 @@ Every account gets:
 
 **Scoring, plainly:** recency (35 points max: ran an ad this week beats two months ago), frequency (40 max: 10+ impressions tops out), breadth (15 max: ads across 3 newsletters beats 1), fit (10 max: account name or page matches the vertical). Tier A = 70+, B = 45+, C = below.
 
-**Proof it works.** Fed 6 weeks of TLDR AI sponsor data with `--vertical cybersecurity`: AWS came out Tier A (10 ads, most recent Dec 4, intent 75/75), 8 accounts Tier B, 43 Tier C, each with next actions and why-now lines.
+**Proof it works.** The sample file (`outputs/sample_sponsors.csv`) ships in the repo. Run the engine against it with `--vertical cybersecurity`: Snyk and Delinea (security vendors with recent TLDR ads) rank at the top of their tier from recency + name fit, and every account gets a why-now line. Scores are relative to the run date, so recency points always favor whoever ran an ad most recently.
 
 ## How the agents work together
 
@@ -215,4 +215,4 @@ MIT. Copy anything, credit optional.
 
 ---
 
-*Built as a public work sample: demand gen at Telnyx (238 campaigns, ~$1.25M annual paid spend, pipeline attribution from ad click to Salesforce opportunity). The opinions and code here are personal.*
+*Built as a public work sample of a production B2B demand-gen system (paid media, ABM, pipeline attribution). The opinions and code here are personal.*

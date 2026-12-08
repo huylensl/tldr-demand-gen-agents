@@ -33,12 +33,35 @@ WORDS_TO_NUMBERS = {
     "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
 }
 
-# Slots available on TLDR (from media kit + observed placements)
+# Slots available on TLDR, from TLDR's published best-practices guide
+# (advertise.tldr.tech/newsletter-advertising-best-practices/):
+#   Primary placement:    top of newsletter, logo, up to 100 words, 3 CTAs
+#   Secondary placement:  middle of newsletter, up to 50 words, 2 CTAs
+#   Quick Links:          bottom of newsletter, up to 30 words, 1 CTA
+# Body text length is also checked in characters as a practical proxy for
+# "does it fit the slot" (TLDR ads in the wild run 120-200 chars of body).
 SLOTS = {
-    "primary": {"desc": "lead ad at top of the issue", "headline_max": 60, "body_max": 200},
-    "secondary": {"desc": "second ad slot", "headline_max": 55, "body_max": 180},
-    "footer": {"desc": "footer/classified-style slot", "headline_max": 60, "body_max": 160},
+    "primary": {
+        "desc": "top of the newsletter, with logo",
+        "max_words": 100, "ctas": 3,
+        "headline_max": 60,   # chars, practical: title line
+        "body_max": 600,      # chars (~100 words)
+    },
+    "secondary": {
+        "desc": "middle of the newsletter",
+        "max_words": 50, "ctas": 2,
+        "headline_max": 55,
+        "body_max": 320,      # chars (~50 words)
+    },
+    "quick-links": {
+        "desc": "bottom of the newsletter (Quick Links)",
+        "max_words": 30, "ctas": 1,
+        "headline_max": 45,
+        "body_max": 200,      # chars (~30 words)
+    },
 }
+# Accepted aliases so either naming works
+SLOT_ALIASES = {"footer": "quick-links"}
 
 
 @dataclass
@@ -78,15 +101,20 @@ def _strip_pipes(text: str) -> str:
     return re.sub(r"\s*\|\s*", " ", text).strip()
 
 
+def _word_count(text: str) -> int:
+    return len(text.split())
+
+
 def preflight(headline: str, body: str, cta: str, slot: str = "primary",
               sponsor: str = "") -> Report:
     r = Report()
+    slot = SLOT_ALIASES.get(slot, slot)
     slot_cfg = SLOTS.get(slot, SLOTS["primary"])
     headline = _strip_pipes(headline or "")
     body = _strip_pipes(body or "")
     cta = _strip_pipes(cta or "")
 
-    # 1. Headline length
+    # 1. Headline length (chars)
     if len(headline) == 0:
         r.add("headline present", False, "headline is empty", "must")
     elif len(headline) > slot_cfg["headline_max"]:
@@ -95,20 +123,26 @@ def preflight(headline: str, body: str, cta: str, slot: str = "primary",
     else:
         r.add("headline length", True, f"{len(headline)} chars")
 
-    # 2. Body length
-    if len(body) > slot_cfg["body_max"]:
+    # 2. Body length: words per TLDR's published spec, chars as sanity check
+    body_words = _word_count(body)
+    max_words = slot_cfg["max_words"]
+    if len(body) > slot_cfg["body_max"] or body_words > max_words:
         r.add("body length", False,
-              f"{len(body)} chars, limit {slot_cfg['body_max']} for {slot}", "must")
+              f"{body_words} words ({len(body)} chars), limit {max_words} words for {slot} "
+              f"per TLDR's published specs", "must")
     else:
-        r.add("body length", True, f"{len(body)} chars")
+        r.add("body length", True,
+              f"{body_words} words of {max_words} allowed ({len(body)} chars)")
 
-    # 3. CTA
+    # 3. CTA: TLDR slots allow a fixed number of CTAs; the --cta argument is
+    # the primary one. Require at least one.
     if not cta:
-        r.add("cta present", False, "every TLDR ad has a CTA line", "must")
+        r.add("cta present", False,
+              f"every TLDR ad has at least 1 CTA ({slot_cfg['ctas']} slots on {slot})", "must")
     elif len(cta) > CTA_MAX:
         r.add("cta length", False, f"{len(cta)} chars, keep under {CTA_MAX}", "must")
     else:
-        r.add("cta length", True, f"{len(cta)} chars")
+        r.add("cta length", True, f"{len(cta)} chars ({slot} allows up to {slot_cfg['ctas']} CTAs)")
 
     # 4. Em dashes (house style: no em dashes anywhere)
     for label, piece in (("headline", headline), ("body", body), ("cta", cta)):

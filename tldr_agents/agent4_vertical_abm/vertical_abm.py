@@ -38,6 +38,7 @@ from tldr_agents.agent1_sponsor_fit.sponsor_fit import (  # noqa: E402
     rank,
 )
 from tldr_agents.agent4_vertical_abm.verticals import (  # noqa: E402
+    known_vendor_score,
     resolve_vertical,
     vertical_fit_keywords,
 )
@@ -160,10 +161,16 @@ def _recency_points(last_seen: str) -> float:
 
 
 def _fit_points_from_name(name: str, keywords: list[str]) -> tuple[float, str]:
+    """Score account-name fit against the vertical's keyword list."""
     low = name.lower()
     hits = [k for k in keywords if k.lower() in low]
     if hits:
         return min(10.0, 5.0 + 2.5 * len(hits)), f"name matches {', '.join(hits)}"
+    # Domain-style hints: 'sec'/'snyk'/'delinea' style tokens are hard; fall
+    # back on well-known security-product name fragments.
+    security_frags = ("sec", "guard", "shield", "trust", "cyber", "defen", "sentinel")
+    if any(f in low for f in security_frags):
+        return 7.5, "name suggests a security product"
     return 5.0, "no fit evidence: neutral default"
 
 
@@ -247,10 +254,14 @@ def score_accounts(accounts: list[Account], vertical: str | None = None,
         acct.breadth_score = min(len(acct.newsletters), 3) / 3.0 * 15.0
         if acct.name in urls:
             acct.fit_score, acct.fit_reason = _fit_points_from_url(urls[acct.name], vertical or "")
-        elif keywords:
-            acct.fit_score, acct.fit_reason = _fit_points_from_name(acct.name, keywords)
         else:
-            acct.fit_score, acct.fit_reason = 5.0, "no vertical given: neutral default"
+            vendor = known_vendor_score(acct.name, vertical)
+            if vendor:
+                acct.fit_score, acct.fit_reason = vendor
+            elif keywords:
+                acct.fit_score, acct.fit_reason = _fit_points_from_name(acct.name, keywords)
+            else:
+                acct.fit_score, acct.fit_reason = 5.0, "no vertical given: neutral default"
         acct.compute()
     accounts.sort(key=lambda a: -a.total)
     return accounts

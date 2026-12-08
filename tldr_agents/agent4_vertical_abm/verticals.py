@@ -88,6 +88,52 @@ def resolve_vertical(text: str | None) -> dict:
     return VERTICALS[best or "developer-tools"]
 
 
+# Well-known vendors per vertical, for account-name fit scoring when the
+# account's name doesn't literally contain a vertical keyword (e.g. Snyk,
+# Delinea, Wiz are security vendors, but the string 'security' isn't in
+# 'Snyk'). Curated, public knowledge, and editable.
+KNOWN_VENDORS: dict[str, dict[str, float]] = {
+    "cybersecurity": {"snyk": 8.0, "delinea": 8.0, "wiz": 8.0, "crowdstrike": 9.0,
+                      "okta": 7.5, "vanta": 8.0, "drata": 8.0, "sentry": 6.0,
+                      "cloudflare": 6.0, "aqua": 6.0, "chainguard": 8.0},
+    "ai-infrastructure": {"fireworks": 8.0, "neo4j": 7.5, "domo": 6.0, "modal": 8.0,
+                          "together ai": 9.0, "groq": 8.0, "pinecone": 8.5,
+                          "weaviate": 8.5, "langchain": 8.5, "hugging": 8.5},
+    "developer-tools": {"buildkite": 8.0, "github": 9.0, "gitlab": 8.5, "vercel": 8.5,
+                        "netlify": 8.0, "cursor": 8.0, "linear": 8.0, "postman": 8.5,
+                        "jetbrains": 8.5, "sourcegraph": 8.0},
+    "fintech": {"stripe": 9.0, "plaid": 9.0, "melio": 8.0, "ramp": 8.0, "brex": 8.5,
+                "marqeta": 8.5, "wise": 7.0},
+    "data-engineering": {"snowflake": 9.0, "databricks": 9.0, "dbt": 9.0,
+                         "fivetran": 8.5, "airbyte": 8.0, "confluent": 8.5,
+                         "starburst": 8.0, "clickhouse": 8.0},
+    "product-led-saas": {"amplitude": 8.5, "mixpanel": 8.5, "pendo": 8.0,
+                         "appcues": 8.0, "winsome": 6.0},
+}
+
+
+def known_vendor_score(name: str, vertical: str | None) -> tuple[float, str] | None:
+    """If the account is a well-known vendor for this vertical, return its
+    fit score; otherwise None."""
+    if not vertical:
+        return None
+    vmap = KNOWN_VENDORS.get(_key(vertical), {})
+    low = (name or "").strip().lower()
+    for frag, pts in vmap.items():
+        if frag in low:
+            return pts, f"known {resolve_vertical(vertical)['label'].lower()} vendor"
+    return None
+
+
+def _key(vertical: str) -> str:
+    """Resolve a vertical string to its canonical key."""
+    resolved = resolve_vertical(vertical)
+    for k, cfg in VERTICALS.items():
+        if cfg is resolved:
+            return k
+    return "developer-tools"
+
+
 def vertical_fit_keywords(vertical: str | None) -> list[str]:
     """Keyword list used to score account-name fit for a vertical."""
     return resolve_vertical(vertical)["buy_signals"]
