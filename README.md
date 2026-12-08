@@ -6,18 +6,18 @@ Built by Hugh Le, who runs demand generation (paid media, ABM, pipeline attribut
 
 ## Who each agent is for, and the pain it solves
 
-| # | Agent | Built for | The pain it solves | JD line it maps to |
-|---|---|---|---|---|
-| 1 | Sponsor-Fit Matcher | TLDR demand-gen team + advertiser prospects | Advertisers can't tell which of 14 newsletters reaches their buyer; every wrong guess is a lost first campaign and a churned sponsor. | "Own paid... and conversion across the funnel" |
-| 2 | Inventory & Cadence Miner | TLDR demand-gen team (and Sales) | Nobody can answer "who advertises in this newsletter, how often, how crowded?" without hours of clicking through archives. | "Turn our v1 programs into a machine... reporting on what's working and why" |
-| 3 | Ad Copy Pre-Flight | Advertiser prospects + TLDR marketing | Drafts arrive too long, too hyped, and out of house style, which depresses results for the sponsor and TLDR's renewals. | "Testing, optimizing, and reporting on what's working" |
-| 4 | ABM Engine (identify → score → tier → orchestrate) | TLDR demand-gen + Sales | The JD's core ask: marketing-sourced pipeline. Today TLDR can't answer "which accounts do we touch, through which channel, this week?" without manual research. | "Own the inbound and marketing-sourced pipeline goals"; "Sit with Sales on accounts and verticals" |
+| # | Agent | Built for | The pain it solves |
+|---|---|---|---|
+| 1 | Sponsor-Fit Matcher | TLDR demand-gen team + advertiser prospects | Advertisers can't tell which of 14 newsletters reaches their buyer; every wrong guess is a lost first campaign and a churned sponsor. |
+| 2 | Inventory & Cadence Miner | TLDR demand-gen team (and Sales) | Nobody can answer "who advertises in this newsletter, how often, how crowded?" without hours of clicking through archives. |
+| 3 | Ad Copy Pre-Flight | Advertiser prospects + TLDR marketing | Drafts arrive too long, too hyped, and out of house style, which depresses results for the sponsor and TLDR's renewals. |
+| 4 | ABM Engine (identify → score → tier → orchestrate) | TLDR demand-gen + Sales | Marketing-sourced pipeline starts with knowing which accounts to touch, through which channel, this week. Today that research is manual and locked in spreadsheets. |
 
 ## The four agents, in plain words
 
 ### Agent 1: Sponsor-Fit Matcher
 
-**Pain point (from the JD).** The JD owns "paid" and "conversion across the funnel." A prospect landing on TLDR's advertise page with a product nobody can place wastes sales time. Answer "where do you belong?" instantly and the demand engine converts more of its existing traffic: same traffic, more pipeline.
+**Pain point.** A prospect landing on TLDR's advertise page with a product nobody can place wastes sales time. Answer "where do you belong?" instantly and the demand engine converts more of its existing traffic: same traffic, more pipeline.
 
 **Why build this.** Every self-serve funnel stalls at the question the user can't answer. TLDR already builds ad copy for sponsors; this answers the upstream question that copy assumes. Better-fit leads reach Sales pre-qualified.
 
@@ -35,7 +35,7 @@ That's it: paste one line, read the answer. Optional: `--text -` to paste text i
 
 ### Agent 2: Inventory & Cadence Miner
 
-**Pain point (from the JD).** The JD wants the team to know what's working and why, and to grow "more channels, more audiences." Sponsor inventory is the raw material: who buys, where, how often. It's scattered across daily archive pages.
+**Pain point.** Sponsor inventory is the raw material of every demand decision: who buys, where, how often. It's scattered across daily archive pages, which means nobody inside the team has a live answer to "is our inventory selling out, and who's spending in it?"
 
 **Why build this.** This is the dataset that powers everything else: demand sensing for Sales (Agent 4), channel-mix evidence for the demand plan, and a live answer to "is our inventory selling out?" It converts hours of clicking into one command.
 
@@ -54,9 +54,9 @@ You get every ad seen in that window: sponsor, slot, date, headline, plus a summ
 
 ### Agent 3: TLDR Ad Copy Pre-Flight
 
-**Pain point (from the JD).** The JD wants HubSpot nurtures and the email calendar owned end to end, and "conversion across the funnel." Ads are top of that funnel. TLDR's own guide (public) names what top-performing ads do: specific numbers, no questions, tight CTAs, sentence case, correct slot lengths.
+**Pain point.** Ads sit at the top of the funnel, and funnel conversion is the metric. TLDR's own guide (public) names what top-performing ads do: specific numbers, no questions, tight CTAs, sentence case, correct slot lengths. Drafts that miss these conventions underperform for the sponsor and TLDR's renewals.
 
-**Why build this.** Encoding TLDR's published playbook into a one-second check means every draft (internal or from a sponsor) meets the bar before it goes out. Same spend, higher click-through: exactly the lever the JD asks you to pull. The checks were read from TLDR's own pages: Primary 100 words/3 CTAs, Secondary 50/2, Quick Links 30/1.
+**Why build this.** Encoding TLDR's published playbook into a one-second check means every draft (internal or from a sponsor) meets the bar before it goes out. Same spend, higher click-through: the highest-leverage lever in paid. The checks were read from TLDR's own pages: Primary 100 words/3 CTAs, Secondary 50/2, Quick Links 30/1.
 
 **How to use this (step by step).**
 
@@ -71,7 +71,7 @@ Exit code 0 = ready. `--json` if you want to wire it into other tools.
 
 ### Agent 4: ABM Engine (identify → score → tier → orchestrate)
 
-**Pain point (from the JD).** This is the JD. "Own the inbound and marketing-sourced pipeline goals"; "think in accounts and verticals"; "find creative ways for marketing to fuel outbound." TLDR is moving to vertical GTM, and the DG manager owns turning that into pipeline: which accounts, how scored, which touch channel, in what order.
+**Pain point.** Marketing-sourced pipeline starts with knowing which accounts to touch, in which vertical, through which channel, and in what order. TLDR is moving to vertical go-to-market: today that motion lives in decks and Slack threads, and the account research behind it is manual. The pipeline goal needs a system, not another doc.
 
 **Why build this.** An account list without a score is a spreadsheet; a score without a touch plan is a theory. This agent does the full loop: it identifies accounts from TLDR's public sponsor history (companies already spending on newsletter ads: in-market, budget-alive), scores them on intent + fit, tiers them A/B/C, and assigns each tier a multi-channel touch plan across the channels the role owns: dynamic newsletter ads, HubSpot email nurtures, direct mail, field events, and the Sales handoff. It's the ABM motion as a runnable artifact.
 
